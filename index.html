@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presha Chokshi | B2B Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F6F1;
+  --dark: #1C1C1A;
+  --accent: #2D6A4F;
+  --accent2: #52B788;
+  --muted: #7A7A72;
+  --border: #E2DDD4;
+  --card: #EFECE5;
+  --white: #FFFFFF;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--dark); font-weight: 400; line-height: 1.6; overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(248,246,241,0.96); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border); padding: 0 52px;
+  display: flex; justify-content: space-between; align-items: center; height: 62px;
+}
+.nav-name { font-family: 'DM Serif Display', serif; font-size: 1.05rem; text-decoration: none; color: var(--dark); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: 0.78rem; text-decoration: none; color: var(--muted); letter-spacing: 0.02em; transition: color 0.2s; font-weight: 400; }
+.nav-links a:hover { color: var(--accent); }
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--dark); }
+.mobile-nav { display: none; position: fixed; top: 62px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); z-index: 99; padding: 16px 52px; }
+.mobile-nav.open { display: block; }
+.mobile-nav a { display: block; padding: 11px 0; font-size: 0.85rem; color: var(--dark); text-decoration: none; border-bottom: 1px solid var(--border); }
+
+/* HERO */
+.hero { padding: 130px 52px 80px; max-width: 920px; margin: 0 auto; }
+.hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; font-weight: 500; }
+.hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.4rem, 5.5vw, 4rem); line-height: 1.12; margin-bottom: 22px; font-weight: 400; }
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-sub { font-size: 1rem; color: #555; line-height: 1.78; max-width: 620px; margin-bottom: 38px; font-weight: 300; }
+.hero-links { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.hero-links a { font-size: 0.8rem; text-decoration: none; color: var(--dark); border-bottom: 1px solid var(--dark); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; font-weight: 500; }
+.hero-links a:hover { color: var(--accent); border-color: var(--accent); }
+.hero-links .sep { color: var(--border); font-size: 0.8rem; }
+
+/* STATS */
+.stats-bar { background: var(--dark); padding: 44px 52px; }
+.stats-inner { max-width: 920px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+.stat-n { font-family: 'DM Serif Display', serif; font-size: 2.5rem; display: block; line-height: 1; color: #fff; }
+.stat-n em { font-style: normal; color: var(--accent2); }
+.stat-l { font-size: 0.7rem; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; margin-top: 7px; display: block; font-weight: 300; }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--border); }
+
+/* SECTION */
+.section { padding: 84px 52px; max-width: 920px; margin: 0 auto; }
+.section-label { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 40px; display: flex; align-items: center; gap: 14px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+h2 { font-family: 'DM Serif Display', serif; font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 400; line-height: 1.18; margin-bottom: 20px; }
+
+/* ABOUT */
+.about-body { font-size: 0.95rem; color: #4A4A44; line-height: 1.88; font-weight: 300; }
+.about-body p { margin-bottom: 16px; }
+.about-body p:last-child { margin-bottom: 0; }
+
+/* WHY ME */
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--border); margin-top: 40px; }
+.why-card { background: var(--bg); padding: 36px 32px; transition: background 0.2s; }
+.why-card:hover { background: var(--card); }
+.why-card-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 12px; display: block; }
+.why-card-title { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.3; }
+.why-card-body { font-size: 0.85rem; color: #555; line-height: 1.75; font-weight: 300; }
+
+/* TIMELINE */
+.timeline { position: relative; padding-left: 26px; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 1px; background: var(--border); }
+.tl-item { position: relative; margin-bottom: 56px; }
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot { position: absolute; left: -30px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); outline: 1px solid var(--accent); }
+.tl-period { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px; font-weight: 500; }
+.tl-company { font-family: 'DM Serif Display', serif; font-size: 1.45rem; margin-bottom: 3px; }
+.tl-company a { text-decoration: none; color: var(--dark); border-bottom: 1px solid transparent; transition: border-color 0.2s, color 0.2s; }
+.tl-company a:hover { color: var(--accent); border-color: var(--accent); }
+.tl-role { font-size: 0.8rem; color: var(--accent); font-weight: 500; letter-spacing: 0.03em; margin-bottom: 16px; }
+.tl-body { font-size: 0.88rem; color: #4A4A44; line-height: 1.78; font-weight: 300; }
+.tl-body ul { list-style: none; padding: 0; }
+.tl-body ul li { padding: 5px 0 5px 18px; position: relative; border-bottom: 1px solid #F2EFE8; }
+.tl-body ul li:last-child { border-bottom: none; }
+.tl-body ul li::before { content: ''; position: absolute; left: 0; top: 14px; width: 6px; height: 1px; background: var(--accent); }
+.tl-metrics { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 18px; padding: 18px 20px; background: var(--card); border-left: 3px solid var(--accent); }
+.tm-n { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--dark); display: block; line-height: 1; }
+.tm-l { font-size: 0.65rem; color: var(--muted); margin-top: 3px; display: block; font-weight: 400; letter-spacing: 0.03em; }
+.tl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.tl-tag { background: var(--accent); color: white; padding: 4px 11px; font-size: 0.7rem; font-weight: 400; }
+
+/* EDU */
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--border); margin-top: 40px; }
+.edu-card { background: var(--bg); padding: 32px 28px; transition: background 0.2s; }
+.edu-card:hover { background: var(--card); }
+.edu-year { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; display: block; }
+.edu-institution { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 4px; }
+.edu-degree { font-size: 0.82rem; color: #555; line-height: 1.5; font-weight: 300; }
+.edu-badge { display: inline-block; background: var(--accent); color: white; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; margin-top: 10px; font-weight: 500; }
+
+/* ACHIEVEMENTS TIMELINE */
+.ach-list { margin-top: 8px; }
+.ach-row { display: flex; align-items: flex-start; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--border); }
+.ach-row:first-child { padding-top: 0; }
+.ach-year { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; min-width: 48px; font-weight: 500; padding-top: 2px; }
+.ach-badge { font-size: 0.65rem; background: var(--accent); color: white; padding: 3px 10px; text-transform: uppercase; letter-spacing: 0.07em; font-weight: 500; min-width: 80px; text-align: center; flex-shrink: 0; margin-top: 1px; }
+.ach-badge.dark { background: var(--dark); }
+.ach-badge.mid { background: var(--muted); }
+.ach-content { flex: 1; }
+.ach-title { font-size: 0.92rem; font-weight: 500; color: var(--dark); }
+.ach-sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+
+/* TOOLS / DATA */
+.tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
+.tool-col-title { font-size: 0.68rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.tool-list { list-style: none; }
+.tool-list li { font-size: 0.84rem; color: #555; padding: 5px 0; border-bottom: 1px solid #F2EFE8; font-weight: 300; }
+.tool-list li:last-child { border-bottom: none; }
+
+/* CONTACT */
+.contact-section { background: var(--dark); color: #fafaf8; padding: 84px 52px; }
+.contact-inner { max-width: 920px; margin: 0 auto; }
+.contact-inner .section-label { color: rgba(255,255,255,0.35); }
+.contact-inner .section-label::after { background: rgba(255,255,255,0.12); }
+.contact-inner h2 { color: #fafaf8; }
+.contact-sub { color: rgba(255,255,255,0.45); font-size: 0.92rem; line-height: 1.75; max-width: 520px; margin-bottom: 40px; font-weight: 300; }
+.contact-row { display: flex; flex-wrap: wrap; gap: 40px; }
+.contact-item .contact-label-text { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 5px; font-weight: 500; }
+.contact-item a { color: #fafaf8; font-size: 0.88rem; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.25); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+.contact-item a:hover { color: var(--accent2); border-color: var(--accent2); }
+
+/* FOOTER */
+footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.07); padding: 20px 52px; display: flex; justify-content: space-between; align-items: center; }
+footer p { font-size: 0.68rem; color: rgba(255,255,255,0.25); letter-spacing: 0.05em; }
+
+/* FADE */
+.fade { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fade.in { opacity: 1; transform: none; }
+
+@media (max-width: 780px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .mobile-nav { padding: 16px 24px; }
+  .hero { padding: 100px 24px 60px; }
+  .stats-bar { padding: 36px 24px; }
+  .stats-inner { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .section { padding: 60px 24px; }
+  .why-grid, .edu-grid { grid-template-columns: 1fr; }
+  .tools-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .contact-section { padding: 60px 24px; }
+  footer { padding: 16px 24px; flex-direction: column; gap: 6px; }
+  .ach-row { flex-wrap: wrap; gap: 8px; }
+}
+@media (max-width: 480px) {
+  .tools-grid { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="#">Presha Chokshi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#why">Why Me</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#skills">Tools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="toggleMobile()">About</a>
+  <a href="#journey" onclick="toggleMobile()">Journey</a>
+  <a href="#why" onclick="toggleMobile()">Why Me</a>
+  <a href="#achievements" onclick="toggleMobile()">Achievements</a>
+  <a href="#skills" onclick="toggleMobile()">Tools</a>
+  <a href="#contact" onclick="toggleMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<div class="hero fade">
+  <div class="hero-eyebrow">B2B Growth Marketer · 3+ Years Experience</div>
+  <h1>Full funnel ownership.<br><em>Real commercial outcomes.</em></h1>
+  <p class="hero-sub">With experience across both startups and agencies, I work across the full marketing mix — demand gen campaigns, CRM, SEO/AEO, email, events, awards, PR and product marketing — and tie everything back to commercial outputs.</p>
+  <div class="hero-links">
+    <a href="mailto:preshachokshi2001@gmail.com">preshachokshi2001@gmail.com</a>
+    <span class="sep">·</span>
+    <a href="https://www.linkedin.com/in/presha-chokshi/" target="_blank">LinkedIn</a>
+    <span class="sep">·</span>
+    <a href="https://drive.google.com/drive/folders/1-LJ_zb-pb6FGBCtns7p3OLPcPL7skYtp?usp=drive_link" target="_blank">Portfolio Visuals</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar fade">
+  <div class="stats-inner">
+    <div>
+      <span class="stat-n">38<em>x</em></span>
+      <span class="stat-l">ROI on marketing budget</span>
+    </div>
+    <div>
+      <span class="stat-n">60<em>%</em></span>
+      <span class="stat-l">of company revenue contributed</span>
+    </div>
+    <div>
+      <span class="stat-n">61<em>%</em></span>
+      <span class="stat-l">Increase in marketing-sourced deal value</span>
+    </div>
+    <div>
+      <span class="stat-n">£3.8<em>M</em></span>
+      <span class="stat-l">ARR contributed at Streetbees</span>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<div id="about" class="section fade">
+  <div class="section-label">About</div>
+  <h2>I started at Morgan Stanley.<br>I stayed for the marketing.</h2>
+  <div class="about-body">
+    <p>My career began at Morgan Stanley in Mumbai as an Operations Analyst. It was a sharp environment and I learnt a great deal about rigour, data and working at pace. But I knew quickly that marketing was my calling. It combines the analytical discipline I had built with the creative problem-solving I was drawn to, and I wanted to build something I could see move.</p>
+    <p>I got the chance to study at Imperial College, the second-ranked university in the world. I moved to London, completed my MSc in Strategic Marketing with a Merit, and did internships in deeptech at Upstream alongside a stint at CakeDrop. My first real break came at Streetbees, a venture-backed AI consumer intelligence platform, where I was handed the marketing function and told to build it. I did — contributing to 60% of company revenue, £3.8M ARR and a 38x return on marketing budget. The MRS Innovation of the Year 2024 win came off the back of work I led there.</p>
+    <p>From there I moved to Element Communications, a B2B tech agency in London, where I managed seven client accounts simultaneously across fintech, adtech, AI and data centre. I placed thought leadership in the Financial Times, The Times, Forbes and The Observer. Clients I worked with were also shortlisted at the Data Centre Solutions Awards and Data Centre Dynamics Awards on top of that national press coverage.</p>
+    <p>I am a 360 marketer. I own things, I fill gaps and I make the numbers move.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- JOURNEY / TIMELINE -->
+<div id="journey" class="section fade">
+  <div class="section-label">Journey</div>
+
+  <!-- Element -->
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-period">Jun 2025 – Feb 2026 · London, UK</div>
+      <div class="tl-company"><a href="https://www.elementcommunications.co.uk" target="_blank">Element Communications</a></div>
+      <div class="tl-role">Account Manager</div>
+      <div class="tl-body">
+        <ul>
+          <li>Led 5 end-to-end research campaigns spanning AI, fintech, adtech, climate tech and data centre sectors, from hypothesis generation and survey design through to data analysis, report creation and media promotion, securing headlines in City AM and relevant trade titles with 100% on-time delivery</li>
+          <li>Ideated, pitched and placed thought leadership, commentary and blogs in the Financial Times, The Times, Forbes and The Observer, and other trade media, generating 150+ backlinks and significant earned media reach</li>
+          <li>Wrote award submissions securing finalist placements across national industry categories</li>
+          <li>Conducted technical SEO audits, keyword analysis and GEO-targeted content, including forums and blogs, improving domain health by 15% and increasing SERP rankings for priority keywords</li>
+          <li>Worked directly with the Director of Growth on new business pipeline development, executing LinkedIn automated outreach sequences that generated 70% of new leads, alongside supporting pitches, credentials content and campaign ideation</li>
+        </ul>
+      </div>
+      <div class="tl-tags">
+        <span class="tl-tag">PR and Thought Leadership</span>
+        <span class="tl-tag">SEO / AEO / GEO</span>
+        <span class="tl-tag">Research Campaigns</span>
+        <span class="tl-tag">Social Media</span>
+        <span class="tl-tag">Award Submissions</span>
+        <span class="tl-tag">LinkedIn Outreach</span>
+        <span class="tl-tag">Client Decks</span>
+        <span class="tl-tag">Press Releases</span>
+      </div>
+    </div>
+
+    <!-- Streetbees -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-period">Feb 2024 – Jun 2025 · London, UK</div>
+      <div class="tl-company"><a href="https://www.streetbees.com" target="_blank">Streetbees</a></div>
+      <div class="tl-role">Marketing Manager · VC-backed AI Consumer Intelligence Platform</div>
+      <div class="tl-body">
+        <ul>
+          <li>Built and executed the GTM strategy alongside the CEO, CPO, CCO and VP of Sales, securing 50+ Fortune 2000 clients and taking the business from £0 to £3.8M ARR</li>
+          <li>Exceeded departmental revenue quota by 300%, contributing to 60% of total company revenue and delivering a 38x return on marketing budget through a lean, results-driven integrated strategy</li>
+          <li>Increased marketing-sourced deal value by 61%, reduced sales cycles significantly and improved win rates by 34% through intent-led demand generation and tighter funnel alignment</li>
+          <li>Generated 1,800+ qualified MQLs through 5 whitepapers and 6 webinars; boosted MQL-to-SQL conversion by 140% and doubled MQL-to-Won rate through sales alignment and funnel optimisation</li>
+          <li>Launched GTM strategy across 15+ new verticals, securing wins with major Fortune 500 businesses and driving enterprise expansion through channel, referral and strategic co-sell programmes</li>
+          <li>Managed a strategic PR and thought leadership programme generating 13M+ impressions and 70+ media placements, raising executive visibility and brand authority</li>
+          <li>Redesigned and relaunched the entire company website around new buyer personas, driving a 50% increase in traffic alongside a technical SEO audit that improved site health by 10% and grew organic traffic by 18%</li>
+          <li>Grew organic social following by 24% with a 10% average engagement rate; launched 2 newsletters, scaling to 6,000+ subscribers</li>
+          <li>Executed paid social lead gen campaigns, achieving a 0.6% CTR across targeted B2B audiences</li>
+          <li>Led two CRM migrations, implemented lead scoring and lifecycle design, and built an inbound process in collaboration with BDRs to streamline qualification and handoff</li>
+          <li>Streetbees was awarded MRS Innovator of the Year 2024; also secured finalist placement at the National Technology Awards — owning end-to-end award strategy, copywriting and submission across all categories</li>
+        </ul>
+      </div>
+      <div class="tl-metrics">
+        <div><span class="tm-n">38x</span><span class="tm-l">Marketing ROI</span></div>
+        <div><span class="tm-n">60%</span><span class="tm-l">Company revenue</span></div>
+        <div><span class="tm-n">£1.5M+</span><span class="tm-l">Pipeline per quarter</span></div>
+        <div><span class="tm-n">+61%</span><span class="tm-l">Marketing-sourced deal value</span></div>
+      </div>
+      <div class="tl-tags">
+        <span class="tl-tag green">MRS Innovation of the Year 2024</span>
+        <span class="tl-tag">Demand Gen</span>
+        <span class="tl-tag">Paid Ads</span>
+        <span class="tl-tag">Social Media</span>
+        <span class="tl-tag">SEO</span>
+        <span class="tl-tag">ABM</span>
+        <span class="tl-tag">CRM</span>
+        <span class="tl-tag">GTM</span>
+        <span class="tl-tag">Events</span>
+        <span class="tl-tag">Product Marketing</span>
+        <span class="tl-tag">PR</span>
+        <span class="tl-tag">Award Management</span>
+        <span class="tl-tag">Webinars</span>
+        <span class="tl-tag">Whitepapers</span>
+      </div>
+    </div>
+
+    <!-- Upstream -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-period">Oct 2022 – Mar 2023 · London, UK</div>
+      <div class="tl-company">Upstream (Imperial College London &amp; Hammersmith and Fulham Council)</div>
+      <div class="tl-role">Marketing Intern · Deeptech</div>
+      <div class="tl-body">
+        <ul>
+          <li>Supported events promoting life sciences and deep tech, managing 100+ participants and coordinating across stakeholders from brief to execution</li>
+          <li>Created content and analysed performance metrics for LinkedIn and Twitter; resultant data showed an increase in followers by 30% and 14% respectively</li>
+          <li>Reviewed market segmentation using R code and identified trends using client data to curate data-driven marketing strategies</li>
+        </ul>
+      </div>
+      <div class="tl-tags">
+        <span class="tl-tag">R Code</span>
+        <span class="tl-tag">Mailchimp</span>
+        <span class="tl-tag">Klaviyo</span>
+        <span class="tl-tag">Content</span>
+        <span class="tl-tag">Deeptech</span>
+        <span class="tl-tag">Events</span>
+      </div>
+    </div>
+
+    <!-- CakeDrop -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-period">Aug 2023 – Oct 2023 · London, UK</div>
+      <div class="tl-company">CakeDrop</div>
+      <div class="tl-role">Marketing Intern</div>
+      <div class="tl-body">
+        <ul>
+          <li>Created and executed content for Instagram, Facebook and LinkedIn and launched 18 website blogs, resulting in a 40% surge in customer engagement</li>
+          <li>Strategised, created and executed a B2B mailing sequence yielding a 2x email click-through rate and conducted and implemented keyword research analysis using Google Keyword Planner and Google Ads Manager</li>
+          <li>Designed a brand deck and developed a corporate branding strategy, increasing brand awareness by 15% against KPIs</li>
+        </ul>
+      </div>
+      <div class="tl-tags">
+        <span class="tl-tag">Email Marketing</span>
+        <span class="tl-tag">SEO</span>
+        <span class="tl-tag">Content</span>
+        <span class="tl-tag">Branding</span>
+        <span class="tl-tag">E-commerce</span>
+      </div>
+    </div>
+
+    <!-- The Whole Truth Foods -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-period">Jun 2021 – Jun 2022 · Mumbai, India</div>
+      <div class="tl-company">The Whole Truth Foods</div>
+      <div class="tl-role">Marketing Executive</div>
+      <div class="tl-body">
+        <ul>
+          <li>Managed social media accounts with 250k+ followers across Instagram, Snapchat and Twitter, executing a health and fitness-led content strategy that drove a 600% increase in story views and 30% Twitter growth</li>
+          <li>Ideated and executed 2 product launch campaigns end-to-end, driving a 23% increase in sales across Amazon and Shopify</li>
+          <li>Created and led "The Truth Sayers", a nationwide open-application influencer programme that shortlisted and managed 24 brand ambassadors across a 12-month campaign, handling end-to-end project management, content coordination and participant relations</li>
+          <li>Secured brand sponsorships and managed events, coordinating across designers, product, operations and customers from brief to execution</li>
+        </ul>
+      </div>
+      <div class="tl-metrics">
+        <div><span class="tm-n">600%</span><span class="tm-l">Story view increase</span></div>
+        <div><span class="tm-n">+23%</span><span class="tm-l">Sales uplift</span></div>
+        <div><span class="tm-n">250k+</span><span class="tm-l">Followers managed</span></div>
+        <div><span class="tm-n">24</span><span class="tm-l">Brand ambassadors</span></div>
+      </div>
+      <div class="tl-tags">
+        <span class="tl-tag">Social Media</span>
+        <span class="tl-tag">Influencer Marketing</span>
+        <span class="tl-tag">Product Launches</span>
+        <span class="tl-tag">E-commerce</span>
+      </div>
+    </div>
+
+    <!-- Morgan Stanley -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-period">Apr 2021 – Jun 2021 · Mumbai, India</div>
+      <div class="tl-company"><a href="https://www.morganstanley.com" target="_blank">Morgan Stanley</a></div>
+      <div class="tl-role">Operations Analyst</div>
+      <div class="tl-body">
+        <ul>
+          <li>Oversaw Legal and Corporate Actions by reconciling one year of third-party vendor data and updating the company database with 0% errors, ensuring regulatory compliance across two projects</li>
+          <li>Featured on Times Square Billboard in New York</li>
+          <li>Offered a full-time position post-graduation</li>
+        </ul>
+      </div>
+      <div class="tl-tags">
+        <span class="tl-tag green">Times Square Billboard</span>
+        <span class="tl-tag green">Full-time offer received</span>
+        <span class="tl-tag">Regulatory Compliance</span>
+        <span class="tl-tag">Data Reconciliation</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- EDUCATION -->
+  <div style="margin-top: 64px;">
+    <div class="section-label">Education</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <span class="edu-year">2022 – 2023</span>
+        <div class="edu-institution">Imperial College Business School</div>
+        <div class="edu-degree">MSc Strategic Marketing<br>Digital Marketing · Customer Analytics · Machine Learning Applications · Brand Management<br><br>Consultancy project with Uniqlo</div>
+        <span class="edu-badge">Merit</span>
+      </div>
+      <div class="edu-card">
+        <span class="edu-year">2018 – 2021</span>
+        <div class="edu-institution">University of Mumbai</div>
+        <div class="edu-degree">Bachelor of Marketing and Management Studies<br>10/10 CGPA · Dean's List · Top 1% of cohort</div>
+        <span class="edu-badge">10/10 CGPA · Top 1%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- WHY ME -->
+<div id="why" class="section fade">
+  <div class="section-label">Why Me</div>
+  <h2>I never stick to a job description.</h2>
+  <p style="color:#555; font-size:0.95rem; line-height:1.78; max-width:680px; margin-bottom:40px; font-weight:300;">Full-stack experience across the entire marketing funnel. I see a gap, I fill it. No waiting to be briefed, no handing things off.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-card-label">Ownership</span>
+      <div class="why-card-title">I fill the gaps I see</div>
+      <div class="why-card-body">At Streetbees I joined as a Marketing Executive and ended up running the whole engine, co-building the GTM strategy with the CEO, CPO and VP of Sales. At Element I identified AEO and GEO before most agencies had a name for it and started delivering it as a service to clients. I do not wait for permission to do the right thing.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-card-label">Curiosity</span>
+      <div class="why-card-title">I stay on top of what is coming</div>
+      <div class="why-card-body">Whether it is TikTok formats, AI-driven search or emerging ad platforms, I pay attention to what is changing and move quickly. I ask a lot of questions. I read widely. I am genuinely curious about how things work and why some things perform and others do not.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-card-label">Global background</span>
+      <div class="why-card-title">Speed and competitiveness are in my DNA</div>
+      <div class="why-card-body">I grew up in India, a country of 1.5 billion people. I know what genuinely fast-paced and competitive looks like. I moved to London at 18, built a career in a market that was not mine, and earned my place in it. That background shapes how I work every day.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-card-label">360 marketing</span>
+      <div class="why-card-title">360 is my specialty, not a gap-filler</div>
+      <div class="why-card-body">I have run paid social, built CRM systems from scratch, written whitepapers that landed in the FT, managed influencer programmes, won national awards and redesigned websites. Most marketers specialise. I have deliberately stayed broad because I genuinely believe the full funnel only works when one person can see all of it at once.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ACHIEVEMENTS TIMELINE -->
+<div id="achievements" class="section fade">
+  <div class="section-label">Achievements</div>
+  <h2>A year by year record.</h2>
+  <div class="ach-list" style="margin-top: 32px;">
+
+    <div class="ach-row">
+      <span class="ach-year">2021</span>
+      <span class="ach-badge dark">Career</span>
+      <div class="ach-content">
+        <div class="ach-title">Featured on Times Square Billboard, New York — offered full-time position post-graduation</div>
+        <div class="ach-sub">Morgan Stanley, Operations Analyst</div>
+      </div>
+    </div>
+
+    <div class="ach-row">
+      <span class="ach-year">2022</span>
+      <span class="ach-badge">Academic</span>
+      <div class="ach-content">
+        <div class="ach-title">10/10 CGPA — Dean's List, Top 1% of cohort</div>
+        <div class="ach-sub">University of Mumbai, Bachelor of Marketing and Management Studies</div>
+      </div>
+    </div>
+
+    <div class="ach-row">
+      <span class="ach-year">2022</span>
+      <span class="ach-badge dark">Career</span>
+      <div class="ach-content">
+        <div class="ach-title">Drove 23% increase in sales across Amazon and Shopify through two product launch campaigns</div>
+        <div class="ach-sub">The Whole Truth Foods · 250k+ social followers managed · 24 brand ambassadors led</div>
+      </div>
+    </div>
+
+    <div class="ach-row">
+      <span class="ach-year">2023</span>
+      <span class="ach-badge">Academic</span>
+      <div class="ach-content">
+        <div class="ach-title">MSc Strategic Marketing with Merit — Imperial College Business School</div>
+        <div class="ach-sub">Second-ranked university in the world · Consultancy project with Uniqlo</div>
+      </div>
+    </div>
+
+    <div class="ach-row">
+      <span class="ach-year">2024</span>
+      <span class="ach-badge">Winner</span>
+      <div class="ach-content">
+        <div class="ach-title">MRS Innovation of the Year · National Technology Awards finalist · Best Data Solution finalist · Digital Transformation Award finalist · Best Employer (50–249) finalist</div>
+        <div class="ach-sub">Streetbees · Award strategy, copywriting and submission owned end-to-end</div>
+      </div>
+    </div>
+
+    <div class="ach-row">
+      <span class="ach-year">2024</span>
+      <span class="ach-badge dark">Career</span>
+      <div class="ach-content">
+        <div class="ach-title">Built GTM strategy from £0 to £3.8M ARR — 38x ROI, 60% company revenue, 61% increase in marketing-sourced deal value</div>
+        <div class="ach-sub">Streetbees · 50+ Fortune 2000 clients secured</div>
+      </div>
+    </div>
+
+    <div class="ach-row">
+      <span class="ach-year">2025</span>
+      <span class="ach-badge mid">Shortlisted</span>
+      <div class="ach-content">
+        <div class="ach-title">Data Centre Solutions Awards · Data Centre Dynamics Awards</div>
+        <div class="ach-sub">Element Communications · Award submissions written and submitted</div>
+      </div>
+    </div>
+
+    <div class="ach-row">
+      <span class="ach-year">2026</span>
+      <span class="ach-badge dark">Press</span>
+      <div class="ach-content">
+        <div class="ach-title">Coverage placed in Financial Times, The Times, Forbes and The Observer — 150+ backlinks, significant earned media reach</div>
+        <div class="ach-sub">Element Communications · 7 B2B tech clients across fintech, adtech, AI and data centre</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- TOOLS / DATA -->
+<div id="skills" class="section fade">
+  <div class="section-label">Tools and Data</div>
+  <h2>Data-driven across the full stack.</h2>
+  <div class="tools-grid">
+    <div>
+      <div class="tool-col-title">CRM and Automation</div>
+      <ul class="tool-list">
+        <li>HubSpot (end-to-end, 2 migrations)</li>
+        <li>Salesforce</li>
+        <li>Pardot</li>
+        <li>Mailchimp</li>
+        <li>Klaviyo</li>
+        <li>Zapier</li>
+        <li>Apollo</li>
+      </ul>
+    </div>
+    <div>
+      <div class="tool-col-title">Paid and Performance</div>
+      <ul class="tool-list">
+        <li>LinkedIn Campaign Manager</li>
+        <li>Google Ads</li>
+        <li>Meta Ads Manager</li>
+        <li>ZoomInfo</li>
+        <li>Lusha</li>
+        <li>Google Keyword Planner</li>
+        <li>A/B Testing frameworks</li>
+      </ul>
+    </div>
+    <div>
+      <div class="tool-col-title">SEO, Web and Analytics</div>
+      <ul class="tool-list">
+        <li>Semrush</li>
+        <li>Google Analytics 4</li>
+        <li>Google Search Console</li>
+        <li>Webflow</li>
+        <li>WordPress</li>
+        <li>Shield (LinkedIn Analytics)</li>
+        <li>Similarweb</li>
+      </ul>
+    </div>
+    <div>
+      <div class="tool-col-title">Content and Creative</div>
+      <ul class="tool-list">
+        <li>Figma</li>
+        <li>Canva</li>
+        <li>Adobe InDesign</li>
+        <li>Notion</li>
+        <li>CapCut</li>
+        <li>ChatGPT / Claude / Perplexity</li>
+      </ul>
+    </div>
+    <div>
+      <div class="tool-col-title">Project and Collaboration</div>
+      <ul class="tool-list">
+        <li>Asana</li>
+        <li>Monday.com</li>
+        <li>Jira</li>
+        <li>Slack</li>
+        <li>Microsoft 365</li>
+        <li>Google Workspace</li>
+        <li>AWS</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<div id="contact" class="contact-section fade">
+  <div class="contact-inner">
+    <div class="section-label">Contact</div>
+    <h2>Let us talk.</h2>
+    <p class="contact-sub">Open to B2B marketing roles. Happy to chat if you think there is a fit. You can also view campaign visuals, screenshots and portfolio assets via the Google Drive link below.</p>
+    <div class="contact-row">
+      <div class="contact-item">
+        <div class="contact-label-text">Email</div>
+        <a href="mailto:preshachokshi2001@gmail.com">preshachokshi2001@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label-text">LinkedIn</div>
+        <a href="https://www.linkedin.com/in/presha-chokshi/" target="_blank">linkedin.com/in/presha-chokshi</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label-text">Portfolio Visuals</div>
+        <a href="https://drive.google.com/drive/folders/1-LJ_zb-pb6FGBCtns7p3OLPcPL7skYtp?usp=drive_link" target="_blank">View on Google Drive</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Presha Chokshi · 2026</p>
+  <p>B2B Growth Marketing</p>
+</footer>
+
+<script>
+function toggleMobile() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.06 });
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+document.addEventListener('click', function(e) {
+  const m = document.getElementById('mobileNav');
+  const h = document.querySelector('.hamburger');
+  if (m.classList.contains('open') && !m.contains(e.target) && !h.contains(e.target)) m.classList.remove('open');
+});
+</script>
+</body>
+</html>
